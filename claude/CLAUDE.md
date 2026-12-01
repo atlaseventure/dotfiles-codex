@@ -1,0 +1,1 @@
+- If a missing tool blocks the current task, install it yourself. On trusted Unix or WSL systems, you may use passwordless `sudo` directly. On other platforms, use the appropriate package manager. On Windows, install the tool in a suitable directory on the `D:` drive.
