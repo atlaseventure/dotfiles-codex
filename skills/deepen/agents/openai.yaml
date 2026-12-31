@@ -1,0 +1,11 @@
+interface:
+  display_name: "深化提示词"
+  short_description: "保持任务范围不变，结合专家做法、原始材料、具体方法和独立验证标准改写提示词"
+  default_prompt: "使用 $deepen 深化当前任务的提示词，保持原有范围。"
+
+policy:
+  allow_implicit_invocation: false
+
+platform:
+  unix: true
+  windows: true
