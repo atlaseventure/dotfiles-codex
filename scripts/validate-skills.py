@@ -147,10 +147,15 @@ def validate_skill(skill_dir: Path) -> None:
         )
 
     interface = metadata["interface"]
-    if set(interface) != {"display_name", "short_description", "default_prompt"}:
-        raise ValidationError(
-            f"{metadata_path}: interface 字段必须为 display_name、short_description、default_prompt"
-        )
+    required = {"display_name", "short_description", "default_prompt"}
+    icons = {"icon_small", "icon_large"}
+    if not required <= interface.keys() <= required | icons:
+        raise ValidationError(f"{metadata_path}: interface 缺少必填字段或包含未知字段")
+
+    for field in icons & interface.keys():
+        icon = interface[field]
+        if not isinstance(icon, str) or Path(icon).is_absolute() or not (skill_dir / icon).is_file():
+            raise ValidationError(f"{metadata_path}: {field} 必须是有效的相对文件路径")
 
     for field in ("display_name", "short_description", "default_prompt"):
         value = interface[field]

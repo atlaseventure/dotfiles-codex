@@ -1,6 +1,6 @@
 # dotfiles-codex
 
-管理个人 Codex、Claude Code 全局提示词、共享 Skills 和 Codex 配置模板。
+管理个人 Codex 和 Claude Code 的全局提示词及共享 Skills。
 
 ## 安装方式
 
@@ -18,7 +18,7 @@ pwsh -NoProfile -File .\scripts\install.ps1
 
 安装器将全局提示词分别复制到 `~/.codex/AGENTS.md` 和 `~/.claude/CLAUDE.md`，并将当前平台支持的 Skills 软链接到 `~/.agents/skills` 和 `~/.claude/skills`。
 
-安装器会将 `claude/settings.json` 合并到 `~/.claude/settings.json`：仓库配置覆盖同名键，其他配置保留。
+安装器将 `claude/settings.json` 合并到 `~/.claude/settings.json`。仓库配置覆盖同名键，其他配置保留。
 
 重复安装会保留未变化的文件和链接；冲突项先备份为 `.bak.<timestamp>`，仓库中已删除 Skill 的受管链接会被清理，其他 Skills 保持不变。
 
@@ -33,6 +33,10 @@ pwsh -NoProfile -File .\scripts\install.ps1 -Check
 ```
 
 安装时可使用 `--no-backup` 或 `-NoBackup`，冲突项直接替换且不生成备份。
+
+## 使用
+
+在 Codex CLI 中输入 `$res`，按 `Tab` 补全为 `$restate`。可以继续补充要求，按 `Enter` 发送后让 Codex 复述目标和要解决的问题。
 
 ## 验证
 

@@ -1,0 +1,11 @@
+interface:
+  display_name: "复述目标"
+  short_description: "结合当前对话和补充信息，用自己的话复述用户的目标和要解决的问题"
+  default_prompt: "使用 $restate 复述我的目标和想解决的问题。"
+
+policy:
+  allow_implicit_invocation: false
+
+platform:
+  unix: true
+  windows: true
