@@ -1,0 +1,11 @@
+interface:
+  display_name: "视觉打磨"
+  short_description: "对照真实参考反复打磨画面、动态和交互，经过独立评审后复查最终成品"
+  default_prompt: "使用 $polish 将当前作品打磨到专业水准，自主做出创意选择并复查最终成品。"
+
+policy:
+  allow_implicit_invocation: false
+
+platform:
+  unix: true
+  windows: true
